@@ -170,6 +170,7 @@ export const SET_FACES: Record<string, string> = {
   "004": "P002035", // Templar
   "005": "P002125", // Dragonlord
   "006": "P002738", // Necromancer
+  "008": "P003152", // Lavamancer
   "999": "P000005", // Apprentice Wizard
 };
 
