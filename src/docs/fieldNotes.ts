@@ -11,7 +11,7 @@ export const FIELD_NOTES: Record<string, string> = {
   "header.name_history": "How many rows the name_history section holds.",
   "header.card_history": "How many rows the card_history section holds.",
 
-  "set.set_code": "The set's code: three digits for the publisher's sets (a label, not an order: 003 is unused), three capital letters for a set of the registry's own, such as CUR.",
+  "set.set_code": "The set's code: three digits for the publisher's sets (a label, not an order: 003 and 007 are unused), three capital letters for a set of the registry's own, such as CUR.",
   "set.set_name": "The official display name.",
   "set.cards": "Distinct cards in the set.",
   "set.printings": "Printings in the set.",
