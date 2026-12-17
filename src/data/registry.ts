@@ -52,9 +52,9 @@ export interface RegistryPrinting extends PrintingFace, Provenance {
    * for a promo (999) or a curio (CUR), the one recorded by hand. */
   released_with?: string | null;
   product: string | null; finish: string | null; slug: string; back: PrintingFace | null; image_hash: string | null;
-  /** How big the card is (schema 13): standard, or mini, the half-size
+  /** How big the card is (schema 13): Standard, or Mini, the half-size
    * card many tokens are printed on. Absent in older releases. */
-  size?: "standard" | "mini";
+  size?: "Standard" | "Mini";
   printed_as_current: boolean | null; retired_at: string | null; api_url: string; kairos_url: string;
   image_status: "missing" | "lowres" | "ok";
 }

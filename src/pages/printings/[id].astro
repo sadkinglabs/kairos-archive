@@ -29,7 +29,7 @@ const releaseSet = releaseCode && releaseCode !== printing.set_code ? registry.s
 <Base title={`${card.name} (${printing.set_name}, ${printing.finish})`} canonical={printingPath(printing)} image={printing.image_urls?.normal ?? null}
   embed={embedDescription(card, [[printing.set_name, printing.product, printing.finish].filter(Boolean).join(' · '), printing.artist ? `Art by ${printing.artist}` : ''], { codex: card.codex_id, printing: printing.printing_id })} colour={embedColour(card.elements)}>
   <div class="card-overview">
-    <div class="card-heading"><p class="eyebrow">Printing record</p><h1>{card.name}</h1><p class="intro">{[printing.set_name, printing.product, printing.finish, printing.size === 'mini' ? 'Mini' : null].filter(Boolean).join(' · ')}</p></div>
+    <div class="card-heading"><p class="eyebrow">Printing record</p><h1>{card.name}</h1><p class="intro">{[printing.set_name, printing.product, printing.finish, printing.size === 'Mini' ? 'Mini' : null].filter(Boolean).join(' · ')}</p></div>
     <div class="art-column"><CardArt urls={printing.image_urls} status={printing.image_status} name={card.name} type={card.type} renditions={false} />{printing.back && <CardArt urls={printing.back.image_urls} status={printing.image_status} name={`${card.name}, back face`} type={card.back?.type} back renditions={false} />}</div>
     <div class="card-content">
       <p>{history.length > 1 && verdict.verdict !== 'undated'
@@ -41,7 +41,7 @@ const releaseSet = releaseCode && releaseCode !== printing.set_code ? registry.s
         <dt>Released</dt><dd>{printing.released_at ?? 'Unknown'}</dd>
         <dt>Product</dt><dd>{printing.product ?? 'Unrecorded'}</dd>
         <dt>Finish</dt><dd>{printing.finish ?? 'Unrecorded'}</dd>
-        {printing.size && <><dt>Size</dt><dd>{printing.size === 'mini' ? <>Mini <span class="muted">(half size)</span></> : 'Standard'}</dd></>}
+        {printing.size && <><dt>Size</dt><dd>{printing.size === 'Mini' ? <>Mini <span class="muted">(half size)</span></> : 'Standard'}</dd></>}
         <dt>Artist</dt><dd>{printing.artist ?? 'Unrecorded'}</dd>
         <dt>Typeline</dt><dd>{printing.typeline || '—'}</dd>
         {printing.flavour_text && <><dt>Flavour</dt><dd>{printing.flavour_text}</dd></>}
