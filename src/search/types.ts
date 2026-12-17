@@ -56,6 +56,8 @@ export interface Printing {
   released_with: string | null;
   /** "manual" when the registry recorded the printing by hand. */
   origin: "api" | "manual";
+  /** How big the card is (registry schema 13); null from an older release. */
+  size: "standard" | "mini" | null;
 }
 
 export interface SearchData {

@@ -157,6 +157,7 @@ const SORT_LABELS: Record<string, string> = { name: 'Name', cost: 'Mana cost', t
           <label class="field">Set<select data-key={alias('set')}><option value="">Any set</option>{sets.map(s => <option value={s.set_code ?? s.set_name}>{s.set_name}</option>)}</select></label>
           <label class="field">Product<select data-key={alias('product')}><option value="">Any product</option>{key('product').values?.map(v => <option value={v}>{v}</option>)}</select></label>
           <label class="field">Finish<select data-key={alias('finish')}><option value="">Any finish</option>{key('finish').values?.map(v => <option value={v}>{v}</option>)}</select></label>
+          <label class="field">Size<select data-key={alias('size')}><option value="">Any size</option>{key('size').values?.map(v => <option value={v}>{v}</option>)}</select></label>
           <label class="field">Artist<select data-key={alias('artist')}><option value="">Any artist</option>{artists.map(v => <option value={v}>{v}</option>)}</select></label>
           <label class="field numeric">Released
             <span class="row">

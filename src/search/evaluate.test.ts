@@ -96,6 +96,16 @@ describe("printing keys bind to one printing", () => {
     expect(names("f:foil")).toEqual(["Apprentice Wizard"]);
     expect(names("f!=standard")).toEqual(["Apprentice Wizard", "Polar Bears"]);
   });
+  it("size by name or prefix, without case, judged per printing", () => {
+    expect(names("size:mini")).toEqual(["Druid"]);
+    expect(names("size:Mini")).toEqual(["Druid"]);
+    expect(names("size:m")).toEqual(["Druid"]);
+    expect(names("size:mini s:alpha")).toEqual([]);          // the mini is the Arthurian box topper
+    expect(names("size:mini pro:bt")).toEqual(["Druid"]);
+    expect(names("size!=standard")).toEqual(["Druid"]);
+    expect(names("-size:standard")).toEqual(["Druid"]);
+    expect(names("size:standard")).not.toContain("Druid");
+  });
   it("all printing terms must hold for a single printing", () => {
     // Apprentice Wizard has an Alpha foil (P000002) and a Beta standard: Alpha+foil matches, Beta+foil does not.
     expect(prints("s:alpha f:foil")).toEqual(["P000002"]);

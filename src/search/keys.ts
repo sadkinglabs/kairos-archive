@@ -42,6 +42,8 @@ export const CATEGORIES = ["Spell", "Site", "Avatar", "Token"];
 export const RARITIES = ["Ordinary", "Exceptional", "Elite", "Unique"];
 export const ELEMENTS = ["Air", "Earth", "Fire", "Water", "None"];
 export const FINISHES = ["Standard", "Foil", "Rainbow"];
+/** How big the card is; the registry spells them in lower case. */
+export const SIZES = ["Standard", "Mini"];
 export const PRODUCTS = ["Booster", "BoxTopper", "PreconstructedDeck", "Dust", "DraftKit", "WelcomeKit",
   "Kickstarter", "TeamCovenant", "AlphaInvestments", "StarCityGames", "OrganizedPlay"];
 /** slug codes as the official API spells them in printing slugs */
@@ -162,6 +164,9 @@ export const KEYS: KeyDef[] = [
     examples: ["pro:bt", "pro:dust"] },
   { name: "finish", aliases: ["f", "finish"], scope: "printing", kind: "finish", field: "finish", values: FINISHES,
     doc: "Standard, Foil or Rainbow, or the slug code (f:rf).", examples: ["f:foil", "f:rf"] },
+  { name: "size", aliases: ["size"], scope: "printing", kind: "enum", field: "size", values: SIZES,
+    doc: "How big the card is: Standard, or Mini, the half-size card many tokens are printed on. The same token can come in both, so size:mini n:\"foot soldier\" finds the mini Foot Soldiers and not the full-size Dust ones. The official API does not say; the registry records it.",
+    examples: ["size:mini", "cat:token size:standard"] },
   { name: "artist", aliases: ["a", "artist"], scope: "printing", kind: "text", field: "artist",
     doc: "Artist name or artist slug: a: is the substring, a= the complete word.", examples: ["a:menges", "a=menges"] },
   { name: "typeline", aliases: ["tl", "typeline"], scope: "printing", kind: "text", field: "typeline",
