@@ -42,7 +42,7 @@ export const CATEGORIES = ["Spell", "Site", "Avatar", "Token"];
 export const RARITIES = ["Ordinary", "Exceptional", "Elite", "Unique"];
 export const ELEMENTS = ["Air", "Earth", "Fire", "Water", "None"];
 export const FINISHES = ["Standard", "Foil", "Rainbow"];
-/** How big the card is; the registry spells them in lower case. */
+/** How big the card is, spelled as the registry spells it. */
 export const SIZES = ["Standard", "Mini"];
 export const PRODUCTS = ["Booster", "BoxTopper", "PreconstructedDeck", "Dust", "DraftKit", "WelcomeKit",
   "Kickstarter", "TeamCovenant", "AlphaInvestments", "StarCityGames", "OrganizedPlay"];

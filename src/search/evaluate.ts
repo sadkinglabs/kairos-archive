@@ -172,8 +172,8 @@ function evalTerm(node: Extract<Node, { kind: "term" }>, card: Card, printing: P
       case "product": return truth(productMatch(printing, value));
       case "finish": return truth(finishMatch(printing, value));
       case "enum": {
-        // A closed vocabulary on the printing (size); the registry spells
-        // it in lower case, so compare without case.
+        // A closed vocabulary on the printing (size), compared without
+        // case so size:mini and size:Mini are one query.
         const wanted = resolveEnum(value, key.values ?? []);
         const have = (printing as unknown as Record<string, string | null | undefined>)[key.field];
         return truth(wanted !== null && typeof have === "string" && have.toLowerCase() === wanted.toLowerCase());
