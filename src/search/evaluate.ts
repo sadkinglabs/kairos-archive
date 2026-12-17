@@ -171,6 +171,13 @@ function evalTerm(node: Extract<Node, { kind: "term" }>, card: Card, printing: P
       case "set": return truth(setMatch((printing as unknown as Record<string, string | null>)[key.field], value, ctx.setNames));
       case "product": return truth(productMatch(printing, value));
       case "finish": return truth(finishMatch(printing, value));
+      case "enum": {
+        // A closed vocabulary on the printing (size); the registry spells
+        // it in lower case, so compare without case.
+        const wanted = resolveEnum(value, key.values ?? []);
+        const have = (printing as unknown as Record<string, string | null | undefined>)[key.field];
+        return truth(wanted !== null && typeof have === "string" && have.toLowerCase() === wanted.toLowerCase());
+      }
       case "date": return compareDates(printing.released_at, op, value);
       case "text": {
         const fields = key.name === "artist" ? [printing.artist, printing.artist_slug] : [(printing as unknown as Record<string, string | null>)[key.field]];

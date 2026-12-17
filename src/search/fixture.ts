@@ -16,7 +16,7 @@ const printing = (over: Partial<Printing> & { printing_id: string; codex_id: str
     set_code: "001", set_name: "Alpha", released_at: "2023-06-22", product: "Booster", finish: "Standard",
     artist: "Ossi Hiekkala", artist_slug: "ossi_hiekkala", typeline: "An Ordinary Mortal", flavour_text: null,
     printed_as_current: true, retired_at: null, image_status: "missing", image_hash: null,
-    released_with: null, origin: "api",
+    released_with: null, origin: "api", size: "standard",
     ...over,
   };
   // A printing in a release set is released with it, as the registry says.
@@ -56,7 +56,7 @@ export const PRINTINGS: Printing[] = [
   printing({ printing_id: "P000007", codex_id: "C000004", slug: "006-broken_site-b-s", set_code: "006", set_name: "Gothic",
     released_at: "2025-08-01", retired_at: "2026-01-01" }),
   printing({ printing_id: "P000008", codex_id: "C000005", slug: "004-druid-bt-s", set_code: "004", set_name: "Arthurian Legends",
-    product: "BoxTopper", released_at: "2024-05-01", image_status: "lowres", image_hash: "bbbb" }),
+    product: "BoxTopper", released_at: "2024-05-01", image_status: "lowres", image_hash: "bbbb", size: "mini" }),
 ];
 
 export const SLUG_HISTORY = [

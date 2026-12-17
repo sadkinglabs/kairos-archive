@@ -52,6 +52,9 @@ export interface RegistryPrinting extends PrintingFace, Provenance {
    * for a promo (999) or a curio (CUR), the one recorded by hand. */
   released_with?: string | null;
   product: string | null; finish: string | null; slug: string; back: PrintingFace | null; image_hash: string | null;
+  /** How big the card is (schema 13): standard, or mini, the half-size
+   * card many tokens are printed on. Absent in older releases. */
+  size?: "standard" | "mini";
   printed_as_current: boolean | null; retired_at: string | null; api_url: string; kairos_url: string;
   image_status: "missing" | "lowres" | "ok";
 }
@@ -241,7 +244,7 @@ export function toSearchData(registry: Registry): SearchData {
     released_at: p.released_at, product: p.product, finish: p.finish, artist: p.artist, artist_slug: p.artist_slug,
     typeline: p.typeline, flavour_text: p.flavour_text, printed_as_current: p.printed_as_current, retired_at: p.retired_at,
     image_status: p.image_status, image_hash: p.image_hash,
-    released_with: releasedWith(p, kinds), origin: p.origin ?? "api",
+    released_with: releasedWith(p, kinds), origin: p.origin ?? "api", size: p.size ?? null,
   }));
   return { cards, printings };
 }
