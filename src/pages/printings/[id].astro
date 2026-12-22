@@ -7,6 +7,7 @@ import ImageAddresses from '../../components/ImageAddresses.astro';
 import HistoryHelp from '../../components/HistoryHelp.astro';
 import Provenance from '../../components/Provenance.astro';
 import Notes from '../../components/Notes.astro';
+import SetSymbol from '../../components/SetSymbol.astro';
 import { cardPath, isManual, loadRegistry, printingPath, releasedWith, setKinds, setPath, showsCurrentValues, views } from '../../data/registry';
 import { embedColour, embedDescription } from '../../presentation/embed';
 import { officialPrintingUrl } from '../../presentation/officialCardUrl';
@@ -42,6 +43,7 @@ const releaseSet = releaseCode && releaseCode !== printing.set_code ? registry.s
         <dt>Product</dt><dd>{printing.product ?? 'Unrecorded'}</dd>
         <dt>Finish</dt><dd>{printing.finish ?? 'Unrecorded'}</dd>
         {printing.size && <><dt>Size</dt><dd>{printing.size === 'Mini' ? <>Mini <span class="muted">(half size)</span></> : 'Standard'}</dd></>}
+        {printing.set_symbol !== undefined && <><dt>Set symbol</dt><dd><SetSymbol symbol={printing.set_symbol} /></dd></>}
         <dt>Artist</dt><dd>{printing.artist ?? 'Unrecorded'}</dd>
         <dt>Typeline</dt><dd>{printing.typeline || '—'}</dd>
         {printing.flavour_text && <><dt>Flavour</dt><dd>{printing.flavour_text}</dd></>}

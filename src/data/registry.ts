@@ -55,6 +55,10 @@ export interface RegistryPrinting extends PrintingFace, Provenance {
   /** How big the card is (schema 13): Standard, or Mini, the half-size
    * card many tokens are printed on. Absent in older releases. */
   size?: "Standard" | "Mini";
+  /** The set symbol printed on the card (schema 14), which can differ from
+   * its set's: "absent" when it has none, null when nobody has read it.
+   * Absent in older releases. A string, since every new set adds one. */
+  set_symbol?: string | null;
   printed_as_current: boolean | null; retired_at: string | null; api_url: string; kairos_url: string;
   image_status: "missing" | "lowres" | "ok";
 }

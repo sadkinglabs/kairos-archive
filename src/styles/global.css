@@ -166,6 +166,8 @@ footer.site .credit { max-width: 62ch; margin: 0 auto; }
 .face-box .title h2 { font-size: 1.45rem; }
 .face-box .title h4 { font-size: 1.05rem; }
 .face-box .title .badge { vertical-align: middle; margin-left: .2rem; }
+.set-symbol { color: var(--fg); white-space: nowrap; }
+.set-symbol svg { width: 1.35em; height: 1.35em; margin: 0 .35em 0 .1em; vertical-align: -.34em; }
 .thr-group { display: inline-flex; align-items: center; gap: .12rem; }
 .thr-group img { display: block; width: 1.5rem; height: auto; }
 .face-box .type { font-size: 1.02rem; }
@@ -182,7 +184,7 @@ footer.site .credit { max-width: 62ch; margin: 0 auto; }
 .face-box .stats .value { font-size: 1.5rem; line-height: 1.2; min-height: 1.8rem; display: inline-flex; align-items: center; }
 .face-box .stats .value.symbols { gap: .5rem; }
 .face-box .flavour { font-style: italic; color: var(--muted); }
-.face-box .artist { font-size: .88rem; }
+.face-box .artist, .face-box .set-mark { font-size: .88rem; }
 .face-box .id { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; font-size: .9rem; }
 .face-box .sets { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; font-size: .9rem; }
 .face-box .sets .badge.set { text-decoration: none; color: var(--fg); font-size: .78rem; }

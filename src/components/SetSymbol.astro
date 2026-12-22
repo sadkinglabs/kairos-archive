@@ -1,0 +1,13 @@
+---
+/** The set symbol a printing carries: its artwork and its name. The name is
+ * always written out, so the picture is never the only reading, and a mark
+ * with no artwork yet still says what it is. */
+import type { SvgComponent } from 'astro/types';
+import { setSymbolText } from '../presentation/setSymbol';
+interface Props { symbol: string | null | undefined }
+const { symbol } = Astro.props;
+const text = setSymbolText(symbol);
+const artwork = import.meta.glob<SvgComponent>('../assets/set-symbols/*.svg', { eager: true, import: 'default' });
+const Mark = symbol ? artwork[`../assets/set-symbols/${symbol}.svg`] : undefined;
+---
+{text && <span class="set-symbol">{Mark && <Mark width={18} height={18} aria-hidden="true" />}<span>{text}</span></span>}
