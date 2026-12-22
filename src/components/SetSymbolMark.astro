@@ -1,0 +1,11 @@
+---
+/** The artwork of one set symbol, on its own: decoration beside a name that
+ * is always written out. Renders nothing for no mark, an unknown one, or a
+ * mark whose artwork has not been drawn yet. */
+import type { SvgComponent } from 'astro/types';
+interface Props { symbol: string | null | undefined }
+const { symbol } = Astro.props;
+const artwork = import.meta.glob<SvgComponent>('../assets/set-symbols/*.svg', { eager: true, import: 'default' });
+const Mark = symbol ? artwork[`../assets/set-symbols/${symbol}.svg`] : undefined;
+---
+{Mark && <Mark class="set-symbol-mark" width={18} height={18} aria-hidden="true" />}

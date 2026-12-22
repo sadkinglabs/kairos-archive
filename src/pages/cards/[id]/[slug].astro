@@ -8,7 +8,7 @@ import CardHistory from '../../../components/CardHistory.astro';
 import FacePrintings from '../../../components/FacePrintings.astro';
 import Provenance from '../../../components/Provenance.astro';
 import Notes from '../../../components/Notes.astro';
-import { cardPath, isManual, loadRegistry, releasedWith, setKinds, setPath, slugify, views } from '../../../data/registry';
+import { cardPath, isManual, loadRegistry, printingPath, releasedWith, setKinds, setPath, slugify, views } from '../../../data/registry';
 import { officialCardUrl, officialSlugFromName } from '../../../presentation/officialCardUrl';
 import { embedColour, embedDescription } from '../../../presentation/embed';
 export async function getStaticPaths() {
@@ -48,7 +48,7 @@ const printings = [...(v.printingsByCard.get(card.codex_id) ?? [])].sort((a, b) 
 const defaultPrinting = printings.find(p => p.printing_id === card.default_printing_id) ?? printings[0] ?? null;
 const history = v.historyByCard.get(card.codex_id) ?? [];
 const names = v.namesByCard.get(card.codex_id) ?? [];
-const setsIn = registry.sets.filter(s => card.set_codes.includes(s.set_code ?? '')).map(s => ({ code: s.set_code, name: s.set_name, href: setPath(s) }));
+const setsIn = registry.sets.filter(s => card.set_codes.includes(s.set_code ?? '')).map(s => ({ code: s.set_code, name: s.set_name, href: setPath(s), symbol: s.set_symbol }));
 const setByCode = new Map(registry.sets.map(s => [s.set_code, s]));
 const kinds = setKinds(registry.sets);
 // The release a promo or curio came out with, when it is not its own set.
@@ -65,6 +65,7 @@ const releaseOf = (p: typeof printings[number]) => {
     <div class="art-column"><CardArt urls={card.image_urls} status={card.image_status} name={card.name} type={card.type} />{defaultPrinting?.back && <CardArt urls={defaultPrinting.back.image_urls} status={defaultPrinting.image_status} name={`${card.name}, back face`} type={card.back?.type} back />}</div>
     <div class="card-content">
       <FaceBox face={card} title={card.name} level={1} printing={defaultPrinting} errata={card.errata} id={card.codex_id} sets={setsIn}
+        defaultPrinting={defaultPrinting && { name: [defaultPrinting.set_name, defaultPrinting.product, defaultPrinting.finish].filter(Boolean).join(' · '), href: printingPath(defaultPrinting) }}
         erratumNote={card.errata ? (defaultPrinting?.printed_as_current === false ? 'This printing shows earlier values.' : 'This card has recorded errata.') : null}
         historyHref={history.length > 1 ? '#face-printings-title' : '#history'} />
       {card.back && <details class="face-disclosure">

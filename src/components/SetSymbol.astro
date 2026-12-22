@@ -1,0 +1,11 @@
+---
+/** The set symbol a printing carries: its artwork and its name. The name is
+ * always written out, so the picture is never the only reading, and a mark
+ * with no artwork yet still says what it is. */
+import SetSymbolMark from './SetSymbolMark.astro';
+import { setSymbolText } from '../presentation/setSymbol';
+interface Props { symbol: string | null | undefined }
+const { symbol } = Astro.props;
+const text = setSymbolText(symbol);
+---
+{text && <span class="set-symbol"><SetSymbolMark symbol={symbol} /><span>{text}</span></span>}

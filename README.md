@@ -40,4 +40,4 @@ npm run build
 
 ## Credits and terms
 
-Card names, rules text, typelines, flavour text, artist credits and images are © Erik's Curiosa, shown with credit for archive, identification and site function. Identifiers, structure, histories and code are Kairos Archive's and free for any use; see [usage](https://kairosarchive.net/usage) (canonical text: the registry's `docs/usage.md`). Code in this repository is MIT licensed.
+Card names, rules text, typelines, flavour text, artist credits and images are © Erik's Curiosa, shown with credit for archive, identification and site function. The set symbols in `src/assets/set-symbols` are redrawn from the printed cards, and the marks belong to Erik's Curiosa, Team Covenant and Alpha Investments. Identifiers, structure, histories and code are Kairos Archive's and free for any use; see [usage](https://kairosarchive.net/usage) (canonical text: the registry's `docs/usage.md`). Code in this repository is MIT licensed.

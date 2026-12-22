@@ -55,6 +55,10 @@ export interface RegistryPrinting extends PrintingFace, Provenance {
   /** How big the card is (schema 13): Standard, or Mini, the half-size
    * card many tokens are printed on. Absent in older releases. */
   size?: "Standard" | "Mini";
+  /** The set symbol printed on the card (schema 14), which can differ from
+   * its set's: "absent" when it has none, null when nobody has read it.
+   * Absent in older releases. A string, since every new set adds one. */
+  set_symbol?: string | null;
   printed_as_current: boolean | null; retired_at: string | null; api_url: string; kairos_url: string;
   image_status: "missing" | "lowres" | "ok";
 }
@@ -62,7 +66,7 @@ export interface RegistryPrinting extends PrintingFace, Provenance {
  * the publisher's bucket for promos (999), or a set of the registry's own
  * (CUR). A set code is a label; nothing is ever read from its characters. */
 export type SetKind = "release" | "promo" | "registry";
-export interface RegistrySet { set_code: string | null; set_name: string; released_at: string | null; cards: number; printings: number; kind?: SetKind; origin?: Origin; api_url: string | null; kairos_url: string | null }
+export interface RegistrySet { set_code: string | null; set_name: string; released_at: string | null; cards: number; printings: number; kind?: SetKind; /** The mark the set's printings carry by default (schema 14); see RegistryPrinting. */ set_symbol?: string | null; origin?: Origin; api_url: string | null; kairos_url: string | null }
 export interface HistoryRow extends Face {
   codex_id: string; valid_from: string; valid_to: string | null; back: Face | null;
   /** Where the face came from: "api" when the registry observed it in the
