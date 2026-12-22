@@ -3,14 +3,14 @@
  * the name; the numbers weighed before anything else (cost, threshold,
  * power or attack and defense, life); what it is; what it does; its
  * flavour; its keywords; who drew it; and, for the front face of a card,
- * its permanent id and the sets it appears in. A row with nothing to
+ * its permanent id, its default printing and the sets it appears in. A row with nothing to
  * say is not rendered, and nothing is said twice: the threshold symbols
  * carry their count for a screen reader, and power reads once. The same
  * box serves the front face, the back face and a historical record. */
 import { powerReading } from '../presentation/cardLine';
 import type { Face, PrintingFace } from '../data/registry';
 import Threshold from './Threshold.astro';
-import SetSymbol from './SetSymbol.astro';
+import SetSymbolMark from './SetSymbolMark.astro';
 interface Props {
   face: Face;
   /** The name for the front face; none for a back face or a history record, which sit under their own heading. */
@@ -18,8 +18,6 @@ interface Props {
   level?: 1 | 2 | 3 | 4;
   /** The printing whose printed typeline, flavour text and artist the box shows - the default printing on a card page. */
   printing?: PrintingFace | null;
-  /** The set symbol on that printing - front face only; undefined says nothing. */
-  setSymbol?: string | null;
   errata?: boolean;
   /** Shown above the rules text when the card has recorded errata. */
   erratumNote?: string | null;
@@ -27,10 +25,12 @@ interface Props {
   historyHref?: string;
   /** The card's permanent id, shown with a copy button - front face only. */
   id?: string | null;
-  /** The sets the card appears in, as links - front face only. */
-  sets?: { code: string | null; name: string; href: string }[];
+  /** The printing that stands for the card: the image beside the box and the typeline, flavour and artist in it are this printing's - front face only. */
+  defaultPrinting?: { name: string; href: string } | null;
+  /** The sets the card appears in, as links, each with the set's own symbol when it has one - front face only. */
+  sets?: { code: string | null; name: string; href: string; symbol?: string | null }[];
 }
-const { face, title, level = 2, printing = null, setSymbol, errata = false, erratumNote = null, id = null, sets = [], historyHref = '#history' } = Astro.props;
+const { face, title, level = 2, printing = null, errata = false, erratumNote = null, id = null, defaultPrinting = null, sets = [], historyHref = '#history' } = Astro.props;
 const Heading = `h${level}` as 'h1' | 'h2' | 'h3' | 'h4';
 const typeLine = [face.rarity, face.type].filter(Boolean).join(' ') + (face.subtypes.length ? ` — ${face.subtypes.join(', ')}` : '');
 const elements = face.elements.filter(e => e !== 'None');
@@ -68,7 +68,7 @@ const artistSearch = artist ? `/search?q=${encodeURIComponent(`a:"${artist}"`)}`
     {face.umbrellas.length > 0 && <span>{face.umbrellas.length > 1 ? 'Umbrellas' : 'Umbrella'}: {face.umbrellas.join(', ')}</span>}
   </div>}
   {artist && <div class="row artist muted">Illustrated by <a href={artistSearch}>{artist}</a></div>}
-  {setSymbol !== undefined && <div class="row set-mark muted">Set symbol <SetSymbol symbol={setSymbol} /></div>}
   {id && <div class="row id"><span class="muted">Codex ID</span> <code>{id}</code> <button class="copy" data-copy={id} aria-label={`Copy Codex ID ${id}`}>Copy</button></div>}
-  {sets.length > 0 && <div class="row sets"><span class="muted">Present in</span> {sets.map(s => <a class="badge set" href={s.href}>{s.name}</a>)}</div>}
+  {defaultPrinting && <div class="row default-printing"><span class="muted">Default printing</span> <a href={defaultPrinting.href}>{defaultPrinting.name}</a></div>}
+  {sets.length > 0 && <div class="row sets"><span class="muted">Present in</span> {sets.map(s => <a class="badge set" href={s.href}><SetSymbolMark symbol={s.symbol} />{s.name}</a>)}</div>}
 </div>

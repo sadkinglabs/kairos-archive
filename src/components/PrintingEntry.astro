@@ -28,7 +28,7 @@ const explained = history.length > 1 && verdict.verdict !== 'undated';
       ? <a class:list={pillClass} href="#face-printings-title" title="See which printings carry which values">{verdict.short}</a>
       : <span class:list={pillClass} title={verdict.long}>{verdict.short}</span>}{p.retired_at && <span class="badge">Retired {p.retired_at}</span>}{isManual(p) && <span class="badge" title="The official API does not serve this printing; the Kairos Archive records it by hand.">Recorded by hand</span>}{p.manual?.withdrawn && <span class="badge older" title={p.manual.withdrawn.reason}>Withdrawn</span>}</div>
   </div>
-  <div class="printing-links"><span class="muted">Printing ID</span><a href={printingPath(p)}><code>{p.printing_id}</code></a><button class="copy" data-copy={p.printing_id} aria-label={`Copy printing ID ${p.printing_id}`}>Copy</button>{p.printing_id === card.default_printing_id && <span class="muted">Shown above</span>}</div>
+  <div class="printing-links"><span class="muted">Printing ID</span><a href={printingPath(p)}><code>{p.printing_id}</code></a><button class="copy" data-copy={p.printing_id} aria-label={`Copy printing ID ${p.printing_id}`}>Copy</button>{p.printing_id === card.default_printing_id && <span class="badge" title="This printing stands for the card: its image and artist are the ones at the top of the page">Default printing</span>}</div>
   {hasAsPrinted(p, card, history, names) && <details class="as-printed disclosure">
     <summary>As printed · compare with current values</summary>
     <AsPrinted printing={p} card={card} history={history} names={names} />
